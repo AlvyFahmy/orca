@@ -159,8 +159,8 @@ function pdf(){const a=v(),W=210,M=15,{jsPDF}=window.jspdf,d=new jsPDF({unit:'mm
 let dl=null;if(window.claude&&window.claude.use)window.claude.use('downloads').then(x=>{dl=x}).catch(()=>{});
 const msg=t=>$('#msg').textContent=t;
 $('#dl').onclick=async()=>{const a=v();if(!a.cust||!(S.type==='sr'?S.chk:S.items).length){msg('Isi nama perusahaan dan minimal satu item.');return}
- if(!dl){msg('Unduhan belum tersedia di tampilan ini. Buka artifact di browser lalu coba lagi.');return}
- try{const b=pdf();await dl.save({filename:T[S.type].file+'_'+(a.no||'dokumen').replace(/[^\w-]+/g,'-')+'.pdf',data:b});msg('PDF disimpan.')}
+ 
+ try{const b=pdf(),fn=T[S.type].file+'_'+(a.no||'dokumen').replace(/[^\w-]+/g,'-')+'.pdf';if(dl)await dl.save({filename:fn,data:b});else{const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=fn;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}msg('PDF disimpan.')}
  catch(e){msg(e&&e.code==='declined'?'Unduhan dibatalkan.':'PDF gagal dibuat. Periksa isian lalu coba lagi.')}};
 $('#addc').onclick=()=>{S.chk.push({d:'',s:'Baik',k:''});chkRows()};
 $('#add').onclick=()=>{S.items.push({d:'',q:1,u:'Unit',p:0});rows()};
